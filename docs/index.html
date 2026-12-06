@@ -1,0 +1,145 @@
+<!doctype html>
+<html lang="en" data-static-showcase>
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#141715">
+  <title>Rust Servers</title>
+  <link rel="icon" href="./rust-server-icon.png" type="image/png" sizes="64x64">
+  <link rel="preload" href="./flags-sprite.png?v=39x29" as="image">
+  <link rel="stylesheet" href="./style.css?v=be69e8d3e3d6">
+  <link rel="stylesheet" href="./join-guide/guide.css">
+  <script src="./servers.js?v=f6c9fed01bdb" defer></script>
+</head>
+<body>
+  <header class="hero">
+    <div class="shell hero-inner">
+      <div class="hero-top">
+        <a class="showcase-live" href="https://rustf.sbrust.com/" data-text="liveSite">Live site</a>
+        <div class="language" role="group" aria-label="Language" data-label="language">
+          <button type="button" data-language="en" lang="en" aria-pressed="true">English</button>
+          <button type="button" data-language="zh-CN" lang="zh-CN" aria-pressed="false">中文</button>
+        </div>
+      </div>
+      <div class="hero-heading">
+        <div class="hero-title">
+          <p class="brand">RUST</p>
+          <h1 data-text="heading">Online Servers</h1>
+        </div>
+        <p id="online-total" class="online-total" role="status" hidden></p>
+      </div>
+    </div>
+  </header>
+  <main class="shell">
+    <div class="filter-bar">
+      <div class="categories" role="group" aria-label="Server type" data-label="serverType">
+        <button type="button" data-category="all" aria-pressed="true" data-text="allServers">All Servers</button>
+        <button type="button" data-category="official" aria-pressed="false"><span data-text="official">Official</span><span class="category-count" hidden></span></button>
+        <button type="button" data-category="community" aria-pressed="false"><span data-text="community">Community</span><span class="category-count" hidden></span></button>
+        <button type="button" data-category="modded" aria-pressed="false"><span data-text="modded">Modded</span><span class="category-count" hidden></span></button>
+      </div>
+      <div class="filter-links">
+        <a class="filter-link" data-text="blacklistLookup" href="https://rust.sbrust.com/" title="rust.sbrust.com">Rust Blacklist Lookup</a>
+        <a class="filter-link" data-text="blacklistLookup" href="https://sbrust.com/RUSTIP.html" title="sbrust.com/RUSTIP.html">Rust Blacklist Lookup</a>
+        <a class="filter-link" data-text="pluginWebsite" href="https://pci1.cn/">PCI1 Plugins</a>
+      </div>
+    </div>
+    <div class="game-filter" id="game-filter" role="group" aria-labelledby="game-filter-label" hidden>
+      <p id="game-filter-label"></p>
+      <div class="game-filter-options" id="game-filter-options"></div>
+      <a class="filter-link mode-details-link" data-text="modeDetails" href="./server-tags.html" target="_blank" rel="noopener noreferrer">Mode Details</a>
+    </div>
+    <div class="toolbar">
+      <label class="search">
+        <span class="sr-only" data-text="searchLabel">Search servers</span>
+        <input id="search" type="search" placeholder="Search name, IP or map" autocomplete="off">
+      </label>
+      <button id="open-geography" class="geography-button" type="button" aria-haspopup="dialog">
+        <span id="geography-selection">All regions</span><span class="chevron" aria-hidden="true"></span>
+      </button>
+      <label class="sort">
+        <span class="sr-only" data-text="sortLabel">Sort by</span>
+        <select id="sort">
+          <option value="populated" data-text="populated">Players: high to low</option>
+          <option value="quiet" data-text="quiet">Players: low to high</option>
+          <option value="name" data-text="byName">Server name</option>
+        </select>
+      </label>
+      <button id="refresh" type="button" data-text="reload">Reload</button>
+    </div>
+    <p id="reload-status" class="reload-status" role="status" hidden></p>
+    <div class="listing">
+      <table aria-label="Rust online servers" data-label="tableLabel">
+        <thead><tr>
+          <th scope="col" aria-labelledby="server-column-label">
+            <div class="server-column-heading">
+              <span id="server-column-label" data-text="server">Server</span>
+              <span id="ai-status" class="ai-status" data-state="checking" role="status">
+                <span class="ai-status-dot" aria-hidden="true"></span>
+                <span id="ai-status-description" class="sr-only">AI translation · Checking</span>
+              </span>
+              <span class="blacklist-notice" role="status">
+                <span data-text="blacklistHeading">Rust IPs Blocked Worldwide</span>
+                <span id="blacklist-total">—</span>
+              </span>
+            </div>
+          </th>
+          <th scope="col"><span class="column-label" data-text="players">Players</span></th>
+          <th scope="col"><span class="column-label" data-text="address">Connect address</span></th>
+          <th scope="col" class="join-guide-action">
+            <span class="sr-only" data-text="actions">Actions</span>
+            <a class="join-guide-link join-guide-link-en" href="./join-guide/en.html" lang="en" target="_blank" rel="noopener noreferrer">How to Join</a>
+            <a class="join-guide-link join-guide-link-zh" href="./join-guide/zh-cn.html" lang="zh-CN" target="_blank" rel="noopener noreferrer">进服教程</a>
+          </th>
+        </tr></thead>
+        <tbody id="server-list"></tbody>
+      </table>
+      <p id="result-state" class="result-state">Loading servers…</p>
+    </div>
+    <nav class="pagination" aria-label="Server pages" data-label="pages">
+      <span id="range" aria-live="polite"></span>
+      <button id="previous" type="button" data-text="previous" disabled>Previous</button>
+      <button id="next" type="button" data-text="next" disabled>Next</button>
+    </nav>
+    <p id="copy-status" class="sr-only" role="status"></p>
+    <noscript>
+      <p class="result-state" lang="en">Enable JavaScript to view the server list.</p>
+      <p class="result-state" lang="zh-CN">请启用 JavaScript 查看服务器列表。</p>
+    </noscript>
+  </main>
+  <dialog id="geography" aria-labelledby="geography-title">
+    <header class="geography-heading">
+      <h2 id="geography-title" data-text="regionTitle">Choose a location</h2>
+      <form method="dialog">
+        <button class="close-dialog" type="submit" data-label="close" aria-label="Close">×</button>
+      </form>
+    </header>
+    <div class="geography-layout">
+      <section class="continent-panel" aria-labelledby="continent-title">
+        <h3 id="continent-title" data-text="continents">Continents</h3>
+        <div id="continents" class="continent-options"></div>
+      </section>
+      <section class="country-panel" aria-labelledby="country-title">
+        <h3 id="country-title" data-text="countries">Countries and regions</h3>
+        <div id="countries" class="country-options"></div>
+      </section>
+    </div>
+  </dialog>
+  <dialog id="server-details" aria-labelledby="server-detail-title" closedby="any">
+    <header class="server-detail-heading">
+      <form method="dialog">
+        <button class="close-dialog" type="submit" data-label="close" aria-label="Close">×</button>
+      </form>
+      <h2 id="server-detail-title" tabindex="-1"></h2>
+    </header>
+    <dl id="server-detail-facts" class="server-detail-facts"></dl>
+    <p id="server-detail-translation" class="server-detail-translation" role="status" hidden></p>
+    <div id="server-detail-description" class="server-detail-description" tabindex="0" hidden></div>
+    <footer class="server-detail-footer">
+      <a id="server-detail-website" data-text="visitWebsite" target="_blank" rel="noopener noreferrer" hidden>Visit Website</a>
+      <p id="server-detail-status" role="status"></p>
+      <button type="button" id="server-connect" data-text="connectServer">Connect to Server</button>
+    </footer>
+  </dialog>
+</body>
+</html>

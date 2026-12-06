@@ -1,0 +1,12 @@
+# Local credentials and runtime files
+.env
+.env.*
+*.pem
+*.key
+*.pfx
+*.p12
+*.log
+*.sqlite*
+.venv/
+.vendor/
+__pycache__/

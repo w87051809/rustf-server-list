@@ -1,0 +1,205 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title data-en="Rust Game Modes and Server Tags">Rust 游戏模式与服务器标签</title>
+  <link rel="icon" href="./rust-server-icon.png" type="image/png" sizes="64x64">
+  <style>
+    :root {
+      color-scheme: light;
+      --text: #18253a;
+      --blue-line: #a0bfe3;
+      --blue-header: #94beed;
+      --blue-row: #eaf2fc;
+      font: 15px/1.55 "Instrument Sans", "Microsoft YaHei", "PingFang SC", sans-serif;
+      color: var(--text);
+      background: #141715;
+    }
+    * { box-sizing: border-box; }
+    body { min-height: 100vh; margin: 0; isolation: isolate; }
+    body::before {
+      content: "";
+      position: fixed;
+      inset: 0;
+      z-index: -1;
+      background: linear-gradient(105deg, #101310d9, #1216109f), url("./rust-landscape.webp") center / cover no-repeat;
+    }
+    main {
+      width: min(780px, calc(100% - 28px));
+      margin-inline: auto;
+      padding-block: clamp(20px, 5vw, 48px);
+    }
+    header {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 22px;
+    }
+    h1 {
+      margin: 0;
+      color: #f3f1e9;
+      font-size: clamp(24px, 5vw, 34px);
+      line-height: 1.2;
+    }
+    .language {
+      display: flex;
+      border: 1px solid #454b3e;
+      border-radius: 4px;
+      background: #141715e8;
+    }
+    .language[hidden] { display: none; }
+    .language button {
+      min-height: 37px;
+      padding-inline: 12px;
+      border: 0;
+      background: transparent;
+      color: #f3f1e9;
+      font: inherit;
+      cursor: pointer;
+    }
+    .language button[aria-pressed="true"] { background: #32372d; }
+    .language button:hover { color: #e6a26f; }
+    .language button:focus-visible { outline: 2px solid #e6a26f; outline-offset: -2px; }
+    section + section { margin-block-start: 26px; }
+    h2 { margin: 0 0 8px; color: #f3f1e9; font-size: 18px; }
+    table {
+      width: 100%;
+      border: 1px solid var(--blue-line);
+      border-collapse: collapse;
+      background: #fff;
+      font-size: 14px;
+      text-align: start;
+    }
+    th, td {
+      padding: 7px 12px;
+      border: 1px solid var(--blue-line);
+      vertical-align: top;
+      overflow-wrap: anywhere;
+    }
+    th { background: var(--blue-header); color: #142e4d; }
+    tbody tr:nth-child(even) { background: var(--blue-row); }
+    .modes th:first-child { width: 26%; }
+    .tags th:first-child { width: 29%; }
+    .tags th:last-child { width: 17%; }
+    code {
+      padding: .1em .22em;
+      border-radius: 3px;
+      background: #fff0f3;
+      color: #a01c43;
+      font: .94em "IBM Plex Mono", Consolas, monospace;
+    }
+    .tags td:last-child { font-family: "IBM Plex Mono", Consolas, monospace; }
+    @media (max-width: 480px) {
+      th, td { padding: 6px; }
+      table { font-size: 13px; }
+    }
+  </style>
+</head>
+<body>
+  <main>
+    <header>
+      <h1 data-en="Rust Game Modes and Server Tags">Rust 游戏模式与服务器标签</h1>
+      <div class="language" role="group" aria-label="页面语言" hidden>
+        <button type="button" data-language="en" lang="en" aria-pressed="false">English</button>
+        <button type="button" data-language="zh-CN" lang="zh-CN" aria-pressed="true">中文</button>
+      </div>
+    </header>
+    <section aria-labelledby="modes-title">
+      <h2 id="modes-title" data-en="Game Modes">游戏模式</h2>
+      <table class="modes" aria-labelledby="modes-title">
+        <thead>
+          <tr><th scope="col" data-en="Mode">模式名称</th><th scope="col" data-en="Description">说明</th></tr>
+        </thead>
+        <tbody>
+          <tr><td data-en="Vanilla">普通模式</td><td data-en="The default Rust experience.">Rust 的默认玩法。</td></tr>
+          <tr>
+            <td data-en="Survival">生存模式</td>
+            <td><span data-en="Vanilla gameplay with a different server tag. Set the value to an empty string">玩法与原版相同，服务器标签不同。设为空字符串</span> <code>""</code> <span data-en="to display the tag.">时可显示该标签。</span></td>
+          </tr>
+          <tr><td data-en="Softcore">新手模式</td><td data-en="Makes survival easier by lowering the difficulty of the default game.">在普通玩法基础上降低难度，让生存更容易。</td></tr>
+          <tr><td data-en="Hardcore">硬核模式</td><td data-en="Makes survival harder by limiting or disabling some features of the default game.">基于原版玩法，限制或关闭部分功能，提高生存难度。</td></tr>
+          <tr><td data-en="Weapon Testing">武器测试</td><td data-en="Used to test weapons and balance changes.">用于测试武器与武器平衡调整。</td></tr>
+          <tr><td data-en="Primitive">原始模式</td><td data-en="Limits available items and focuses on primitive-era gameplay.">限制可用物品，以原始时代的玩法为主。</td></tr>
+          <tr><td data-en="Deathmatch">生死竞赛</td><td>—</td></tr>
+        </tbody>
+      </table>
+    </section>
+    <section aria-labelledby="tags-title">
+      <h2 id="tags-title" data-en="Server Tags">服务器标签</h2>
+      <table class="tags" aria-labelledby="tags-title">
+        <thead>
+          <tr><th scope="col" data-en="Tag Value">标签值</th><th scope="col" data-en="Display Name">显示名称</th><th scope="col" data-en="Group">分组</th><th scope="col" data-en="Short Tag">压缩标签</th></tr>
+        </thead>
+        <tbody>
+          <tr><td><code>monthly</code></td><td data-en="Monthly">每月</td><td data-en="Wipe Schedule">清档周期</td><td>m</td></tr>
+          <tr><td><code>biweekly</code></td><td data-en="Every Two Weeks">每两周</td><td data-en="Wipe Schedule">清档周期</td><td>b</td></tr>
+          <tr><td><code>weekly</code></td><td data-en="Weekly">每周</td><td data-en="Wipe Schedule">清档周期</td><td>w</td></tr>
+          <tr><td><code>vanilla</code></td><td data-en="Vanilla">普通模式</td><td data-en="Difficulty">难度</td><td>v</td></tr>
+          <tr><td><code>hardcore</code></td><td data-en="Hardcore">硬核模式</td><td data-en="Difficulty">难度</td><td>h</td></tr>
+          <tr><td><code>softcore</code></td><td data-en="Softcore">新手模式</td><td data-en="Difficulty">难度</td><td>s</td></tr>
+          <tr><td><code>pve</code></td><td>PvE</td><td></td><td>p</td></tr>
+          <tr><td><code>roleplay</code></td><td data-en="Roleplay">角色扮演</td><td></td><td>r</td></tr>
+          <tr><td><code>creative</code></td><td data-en="Creative">创意</td><td></td><td>c</td></tr>
+          <tr><td><code>minigame</code></td><td data-en="Minigames">迷你游戏</td><td></td><td>e</td></tr>
+          <tr><td><code>training</code></td><td data-en="Combat Training">战斗训练</td><td></td><td>d</td></tr>
+          <tr><td><code>battlefield</code></td><td data-en="Battlefield">战场</td><td></td><td>i</td></tr>
+          <tr><td><code>broyale</code></td><td data-en="Battle Royale">大逃杀</td><td></td><td>j</td></tr>
+          <tr><td><code>builds</code></td><td data-en="Building Servers">建造服务器</td><td></td><td>k</td></tr>
+          <tr><td><code>tut</code></td><td data-en="Tutorial">教程</td><td></td><td>t</td></tr>
+          <tr><td><code>premium</code></td><td data-en="Premium">高级版</td><td></td><td>q</td></tr>
+          <tr><td><code>primitive</code></td><td data-en="Primitive">原始模式</td><td></td><td>u</td></tr>
+          <tr><td><code>nexuszone</code></td><td></td><td></td><td>x</td></tr>
+          <tr><td><code>gamemode</code></td><td></td><td></td><td>g</td></tr>
+          <tr><td></td><td data-en="Modded">模组服</td><td></td><td>z</td></tr>
+          <tr><td></td><td>Oxide</td><td></td><td>o</td></tr>
+          <tr><td></td><td>Carbon</td><td></td><td>y</td></tr>
+          <tr><td><code>NA</code></td><td data-en="North America">北美洲</td><td data-en="Region">地区</td><td></td></tr>
+          <tr><td><code>SA</code></td><td data-en="South America">南美洲</td><td data-en="Region">地区</td><td></td></tr>
+          <tr><td><code>EU</code></td><td data-en="Europe">欧洲</td><td data-en="Region">地区</td><td></td></tr>
+          <tr><td><code>WA</code></td><td data-en="West Asia">西亚</td><td data-en="Region">地区</td><td></td></tr>
+          <tr><td><code>EA</code></td><td data-en="East Asia">东亚</td><td data-en="Region">地区</td><td></td></tr>
+          <tr><td><code>OC</code></td><td data-en="Oceania">大洋洲</td><td data-en="Region">地区</td><td></td></tr>
+          <tr><td><code>AF</code></td><td data-en="Africa">非洲</td><td data-en="Region">地区</td><td></td></tr>
+        </tbody>
+      </table>
+    </section>
+  </main>
+  <script>
+    const languageKey = 'rust-server-list-language';
+    const languageControl = document.querySelector('.language');
+    const buttons = languageControl.querySelectorAll('[data-language]');
+    const translations = Array.from(document.querySelectorAll('[data-en]'),
+      element => [element, element.textContent]);
+
+    function selectLanguage(nextLanguage) {
+      const language = nextLanguage === 'zh-CN' ? 'zh-CN' : 'en';
+      document.documentElement.lang = language;
+      languageControl.setAttribute('aria-label', language === 'en' ? 'Page language' : '页面语言');
+      for (const [element, chineseText] of translations) {
+        element.textContent = language === 'en' ? element.dataset.en : chineseText;
+      }
+      for (const button of buttons) {
+        button.setAttribute('aria-pressed', String(button.dataset.language === language));
+      }
+    }
+
+    let savedLanguage;
+    try { savedLanguage = localStorage.getItem(languageKey); } catch { /* Storage can be disabled. */ }
+    selectLanguage(savedLanguage);
+    languageControl.hidden = false;
+    for (const button of buttons) {
+      button.addEventListener('click', () => {
+        const language = button.dataset.language;
+        selectLanguage(language);
+        try { localStorage.setItem(languageKey, language); } catch { /* Storage can be disabled. */ }
+      });
+    }
+    window.addEventListener('storage', event => {
+      if (event.key === languageKey) selectLanguage(event.newValue);
+    });
+  </script>
+</body>
+</html>
